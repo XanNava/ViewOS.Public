@@ -1,11 +1,11 @@
 using System.Text;
 
-using BetterOS.Contracts;
-using BetterOS.Shared;
+using ViewOS.Contracts;
+using ViewOS.Shared;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
-// IOutputWriter for hosts that aren't a console (BetterOS.Gui). Registered
+// IOutputWriter for hosts that aren't a console (ViewOS.Gui). Registered
 // by CoreEntryPoint.CreateWithOutput in place of ConsoleOutputWriter, so
 // every command handler and background service writes to the host's sink
 // without knowing it.

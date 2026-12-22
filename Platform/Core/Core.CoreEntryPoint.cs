@@ -1,21 +1,21 @@
-using BetterOS.Contracts;
-using BetterOS.Graphics;
-using BetterOS.Services.AI;
-using BetterOS.Services.Automation;
-using BetterOS.Services.Connections;
-using BetterOS.Services.Database;
-using BetterOS.Services.Desktop;
-using BetterOS.Services.Explorer;
-using BetterOS.Services.Nightreign;
-using BetterOS.Services.ToolPacks;
-using BetterOS.Shared;
+using ViewOS.Contracts;
+using ViewOS.Graphics;
+using ViewOS.Services.AI;
+using ViewOS.Services.Automation;
+using ViewOS.Services.Connections;
+using ViewOS.Services.Database;
+using ViewOS.Services.Desktop;
+using ViewOS.Services.Explorer;
+using ViewOS.Services.Nightreign;
+using ViewOS.Services.ToolPacks;
+using ViewOS.Shared;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 // The one method Shell finds by reflection (see
-// Platform/Shell/BetterOS.Platform.Shell.CoreHost.cs) to
+// Platform/Shell/ViewOS.Platform.Shell.CoreHost.cs) to
 // build a new Core generation. launchFolder is Environment.CurrentDirectory
 // as seen by Shell; shellBaseDirectory is Shell's own exe folder (used
 // only for locating version.xml - see AppPaths.ResolveVersionFile).
@@ -24,7 +24,7 @@ public static class CoreEntryPoint {
 		return Build(launchFolder, shellBaseDirectory, output: null);
 	}
 
-	// For hosts that aren't a console (BetterOS.Gui): output goes to the
+	// For hosts that aren't a console (ViewOS.Gui): output goes to the
 	// sink instead. A separate name rather than an overload, because the
 	// Shell looks Create up by name and an overload would make that
 	// lookup ambiguous.
@@ -45,17 +45,17 @@ public static class CoreEntryPoint {
 		var paths = new AppPaths(launchFolder, shellBaseDirectory);
 
 		services
-			.AddBetterOSShared(paths)
-			.AddBetterOSCore()
-			.AddBetterOSFolderServices()
-			.AddBetterOSAi()
-			.AddBetterOSExplorer()
-			.AddBetterOSDesktop()
-			.AddBetterOSDatabase()
-			.AddBetterOSNightreign()
-			.AddBetterOSConnections()
-			.AddBetterOSToolPacks()
-			.AddBetterOSCommandHandlers();
+			.AddViewOSShared(paths)
+			.AddViewOSCore()
+			.AddViewOSFolderServices()
+			.AddViewOSAi()
+			.AddViewOSExplorer()
+			.AddViewOSDesktop()
+			.AddViewOSDatabase()
+			.AddViewOSNightreign()
+			.AddViewOSConnections()
+			.AddViewOSToolPacks()
+			.AddViewOSCommandHandlers();
 
 		// Registered last, so it's what IOutputWriter resolves to: the
 		// host's writer (GUI sink or console), recorded for .terminal.log.

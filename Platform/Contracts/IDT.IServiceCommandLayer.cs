@@ -1,6 +1,6 @@
-using BetterOS.Contracts;
+using ViewOS.Contracts;
 
-namespace BetterOS.Services.Contracts;
+namespace ViewOS.Services.Contracts;
 
 // A service's own command layer. Registering one in DI as
 // IServiceCommandLayer is all it takes to hook it into the shell

@@ -4,10 +4,10 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Text.Json;
 
-using BetterOS.Services.Desktop;
-using BetterOS.Shared;
+using ViewOS.Services.Desktop;
+using ViewOS.Shared;
 
-namespace BetterOS.Services.Nightreign;
+namespace ViewOS.Services.Nightreign;
 
 // What the encoder service says about itself, for every Shell's terminal and
 // "/game status" (shared memory, like the watcher's).
@@ -54,7 +54,7 @@ public sealed class SquareEncoder(
 	IAppLog log,
 	IOutputWriter output) : IRecordingEncoder {
 
-	private const string OwnerName = @"Local\BetterOS.Nightreign.Encoder.Owner";
+	private const string OwnerName = @"Local\ViewOS.Nightreign.Encoder.Owner";
 	private const int SegmentSeconds = 4;
 
 	private readonly SharedBlock<EncoderStatus> shared = new("Encoder.Status");

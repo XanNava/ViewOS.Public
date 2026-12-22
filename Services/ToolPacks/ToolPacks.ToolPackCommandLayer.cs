@@ -1,12 +1,12 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Contracts;
-using BetterOS.Shared;
+using ViewOS.Contracts;
+using ViewOS.Services.Contracts;
+using ViewOS.Shared;
 
-namespace BetterOS.Services.ToolPacks;
+namespace ViewOS.Services.ToolPacks;
 
 // Manages tool packs: "/tool learn --command=git" reads git's help into
 // a pack, and from then on "?git " completes git's subcommands and
-// flags. Registered by AddBetterOSToolPacks.
+// flags. Registered by AddViewOSToolPacks.
 public sealed class ToolPackCommandLayer(
 	IToolPackStore store,
 	ToolPackLearner learner,

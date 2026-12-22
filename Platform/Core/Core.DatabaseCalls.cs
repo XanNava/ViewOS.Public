@@ -1,8 +1,8 @@
-using BetterOS.Services.Database;
+using ViewOS.Services.Database;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 // The "db.*" named calls: the database module (Services\Database) for the
 // GUI's Database panel - db.info, db.rows, db.query, db.search and the rest;
@@ -29,7 +29,7 @@ internal sealed class DatabaseCallHandler(string name, DatabaseService database)
 }
 
 internal static class DatabaseCallRegistration {
-	public static IServiceCollection AddBetterOSDatabaseCalls(this IServiceCollection services) {
+	public static IServiceCollection AddViewOSDatabaseCalls(this IServiceCollection services) {
 		foreach (var name in DatabaseService.CallNames) {
 			services.AddSingleton<ICallHandler>(provider =>
 				new DatabaseCallHandler(name, provider.GetRequiredService<DatabaseService>()));

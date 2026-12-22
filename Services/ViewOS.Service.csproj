@@ -4,7 +4,7 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>BetterOS.Capabilities</RootNamespace>
+		<RootNamespace>ViewOS.Capabilities</RootNamespace>
 
 		<!-- Nightreign/: the screen capture calls Direct3D through raw
 		     vtable pointers (Nightreign.Native.cs). -->
@@ -12,15 +12,15 @@
 	</PropertyGroup>
 
 	<!-- Holds two Category-level namespaces under Capabilities:
-	     Automation/ (BetterOS.Capabilities.Automation - the repeat/watch
-	     folder-worker services) and AI/ (BetterOS.Capabilities.AI - the
+	     Automation/ (ViewOS.Capabilities.Automation - the repeat/watch
+	     folder-worker services) and AI/ (ViewOS.Capabilities.AI - the
 	     directly-callable AI client). One assembly, same as the original
-	     Services project held both bare BetterOS.Services and
-	     BetterOS.Services.AI before this rename. -->
+	     Services project held both bare ViewOS.Services and
+	     ViewOS.Services.AI before this rename. -->
 	<ItemGroup>
-		<ProjectReference Include="..\Platform\Shared\BetterOS.Shared.csproj" />
-		<ProjectReference Include="..\Platform\Graphics\BetterOS.Graphics.csproj" />
-		<ProjectReference Include="..\Platform\Contracts\BetterOS.IDT.csproj" />
+		<ProjectReference Include="..\Platform\Shared\ViewOS.Shared.csproj" />
+		<ProjectReference Include="..\Platform\Graphics\ViewOS.Graphics.csproj" />
+		<ProjectReference Include="..\Platform\Contracts\ViewOS.IDT.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

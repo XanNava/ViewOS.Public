@@ -1,6 +1,6 @@
-using BetterOS.Shared;
+using ViewOS.Shared;
 
-namespace BetterOS.Services.Automation;
+namespace ViewOS.Services.Automation;
 
 // "repeat" - the simplest of the built-in trigger kinds: no external
 // signal needed, just runs its command on a fixed interval until stopped.

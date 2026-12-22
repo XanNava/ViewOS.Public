@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text.Json;
 
-using BetterOS.Shared;
+using ViewOS.Shared;
 
-namespace BetterOS.Services.AI;
+namespace ViewOS.Services.AI;
 
-// What AI requests cost, and the limits BetterOS holds them to.
+// What AI requests cost, and the limits ViewOS holds them to.
 //
 //   ai-prices.json  USD per million input and output tokens, by model, and
 //                   "limits": maxPerRequest (an Ask AI plan's estimate may

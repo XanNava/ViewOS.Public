@@ -1,4 +1,4 @@
-namespace BetterOS.Contracts;
+namespace ViewOS.Contracts;
 
 // One running background service (a folder worker such as "repeat" or
 // "watch"), as a host shows it. Status is the service's own word for it

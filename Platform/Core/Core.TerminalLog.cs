@@ -1,8 +1,8 @@
 using System.Text;
 
-using BetterOS.Shared;
+using ViewOS.Shared;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 // The output writer every handler gets: passes everything on to the real
 // one (console or GUI), and also keeps a copy of what the command running

@@ -1,3 +1,3 @@
-namespace BetterOS.Services.AI;
+namespace ViewOS.Services.AI;
 
 public sealed record ChatMessage(string Role, string Content);

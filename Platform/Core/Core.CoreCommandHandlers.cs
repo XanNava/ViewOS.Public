@@ -1,8 +1,8 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Automation;
-using BetterOS.Shared;
+using ViewOS.Contracts;
+using ViewOS.Services.Automation;
+using ViewOS.Shared;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 public sealed class CoreCommandHandlers(
 	CommandCatalog catalog,

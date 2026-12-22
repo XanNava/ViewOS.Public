@@ -1,12 +1,12 @@
 using System.Text;
 using System.Threading.Channels;
 
-using BetterOS.Contracts;
-using BetterOS.Graphics;
-using BetterOS.Hosting;
-using BetterOS.Services.Contracts;
+using ViewOS.Contracts;
+using ViewOS.Graphics;
+using ViewOS.Hosting;
+using ViewOS.Services.Contracts;
 
-namespace BetterOS.Shell;
+namespace ViewOS.Shell;
 
 internal sealed partial class HostSession
 {

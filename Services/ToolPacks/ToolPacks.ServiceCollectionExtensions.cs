@@ -1,14 +1,14 @@
-using BetterOS.Services.Contracts;
+using ViewOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Services.ToolPacks;
+namespace ViewOS.Services.ToolPacks;
 
 // Everything tool packs need, registered by the service itself so Core
-// only has to call AddBetterOSToolPacks(). Core's SystemShell reads
+// only has to call AddViewOSToolPacks(). Core's SystemShell reads
 // IToolPackStore for "?" completion.
 public static class ToolPackServiceCollectionExtensions {
-	public static IServiceCollection AddBetterOSToolPacks(
+	public static IServiceCollection AddViewOSToolPacks(
 		this IServiceCollection services) {
 
 		services.AddSingleton<IToolPackStore, ToolPackStore>();

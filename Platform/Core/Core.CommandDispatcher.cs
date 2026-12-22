@@ -1,6 +1,6 @@
-using BetterOS.Contracts;
+using ViewOS.Contracts;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 public sealed class CommandDispatcher {
 	private readonly CommandCatalog catalog;

@@ -1,13 +1,13 @@
-using BetterOS.Services.Contracts;
+using ViewOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Services.AI;
+namespace ViewOS.Services.AI;
 
 // Everything the AI service needs, registered by the service itself so
-// Core only has to call AddBetterOSAi().
+// Core only has to call AddViewOSAi().
 public static class AiServiceCollectionExtensions {
-	public static IServiceCollection AddBetterOSAi(
+	public static IServiceCollection AddViewOSAi(
 		this IServiceCollection services) {
 
 		services
@@ -34,7 +34,7 @@ public static class AiServiceCollectionExtensions {
 
 		// The same for its windows: the GUI lists every IServiceViewProvider's
 		// views (View > Service views) - "Claude API usage" here.
-		services.AddSingleton<BetterOS.Graphics.IServiceViewProvider, AiViewProvider>();
+		services.AddSingleton<ViewOS.Graphics.IServiceViewProvider, AiViewProvider>();
 
 		return services;
 	}

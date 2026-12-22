@@ -1,4 +1,4 @@
-namespace BetterOS.Graphics;
+namespace ViewOS.Graphics;
 
 // Remote rendering. A view renders into a RecordingGraphics in the process
 // that owns it (the Shell); the recorded ops travel to the GUI, which

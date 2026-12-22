@@ -1,6 +1,6 @@
-using BetterOS.Services.AI;
+using ViewOS.Services.AI;
 
-namespace BetterOS.Services.Nightreign;
+namespace ViewOS.Services.Nightreign;
 
 // Says when the AI shouldn't be asked any more because the usage is about
 // to run out. Asked before every question; a test gives its own.

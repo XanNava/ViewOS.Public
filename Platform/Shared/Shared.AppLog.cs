@@ -1,4 +1,4 @@
-namespace BetterOS.Shared;
+namespace ViewOS.Shared;
 
 // A background service (a repeater, a watcher) runs unattended - if
 // nobody's looking at the terminal when it fires, its output would

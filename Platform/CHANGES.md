@@ -1,26 +1,26 @@
-# Changes to the main BetterOS solution
+# Changes to the main ViewOS solution
 
 Only files that are new or changed are included, laid out by project.
-Folder names follow the guesses used elsewhere (`BetterOS.Core`,
-`BetterOS.Shell`); map them onto your real project folders.
+Folder names follow the guesses used elsewhere (`ViewOS.Core`,
+`ViewOS.Shell`); map them onto your real project folders.
 
 ## New projects (copy whole)
 
 | Project | Purpose |
 |---|---|
-| `BetterOS.Graphics` | Shared, UI-framework-neutral graphics library: `IGraphics`, `ServiceView`, widgets, and remote rendering (`RecordingGraphics`, `DrawOp`, `DisplayList`, `TextMetrics`). |
-| `BetterOS.Hosting` | The GUI <-> Shell protocol (JSON lines over stdin/stdout). Referenced by the Shell and the GUI only. |
+| `ViewOS.Graphics` | Shared, UI-framework-neutral graphics library: `IGraphics`, `ServiceView`, widgets, and remote rendering (`RecordingGraphics`, `DrawOp`, `DisplayList`, `TextMetrics`). |
+| `ViewOS.Hosting` | The GUI <-> Shell protocol (JSON lines over stdin/stdout). Referenced by the Shell and the GUI only. |
 
 Add both to the solution.
 
-## BetterOS.Contracts (new files)
+## ViewOS.Contracts (new files)
 
 - `Contracts.IOutputSink.cs` - where a Core instance writes output when the host isn't a console.
 - `Contracts.ISessionInfo.cs` - current folder / active layer, read by the Shell's host mode.
 
 Contracts is shared with the Shell, so rebuild and restart the Shell after adding these.
 
-## BetterOS.Service
+## ViewOS.Service
 
 New folders (copy whole):
 
@@ -30,28 +30,28 @@ New folders (copy whole):
 New or replaced files:
 
 - `AI/AI.AiCommandLayer.cs` - new (replaces Core's `AiCommandHandlers`).
-- `AI/AI.ServiceCollectionExtensions.cs` - new (`AddBetterOSAi`, moved out of Core).
+- `AI/AI.ServiceCollectionExtensions.cs` - new (`AddViewOSAi`, moved out of Core).
 - `Automation/Automation.AutomationCommandLayer.cs` - new (replaces Core's `ServiceCommandHandlers`).
 - `Automation/Automation.AutomationStatusView.cs` - new (example custom service view).
-- `Automation/Automation.ServiceCollectionExtensions.cs` - new (`AddBetterOSFolderServices`, moved out of Core).
+- `Automation/Automation.ServiceCollectionExtensions.cs` - new (`AddViewOSFolderServices`, moved out of Core).
 
 Unchanged: `AI.AiClient.cs`, `AI.ChatMessage.cs`, and the existing Automation files
 (`ServiceRegistry`, `IFolderService`, `RepeatingCommandService`, `FileWatcherService`).
 Two of those have stale comments pointing at Core's `ServiceCollectionExtensions`;
 they now live in `AutomationServiceCollectionExtensions` - cosmetic only.
 
-## BetterOS.Core
+## ViewOS.Core
 
 New files:
 
-- `Core.GlobalUsings.cs` - imports `BetterOS.Services.Contracts` everywhere in Core.
+- `Core.GlobalUsings.cs` - imports `ViewOS.Services.Contracts` everywhere in Core.
 - `Core.ActiveLayerState.cs` - which service layer has control.
 - `Core.ServiceLayerHandler.cs` - adapts an `IServiceCommandLayer` to the dispatcher.
 - `Core.SinkOutputWriter.cs` - `IOutputWriter` over an `IOutputSink` (host mode / GUI).
 
 Replaced files:
 
-- `Core.CommandCatalog.cs` - built-ins + every registered service layer; string sections. (Its old value/parsing types moved to `BetterOS.Service/Contracts`.)
+- `Core.CommandCatalog.cs` - built-ins + every registered service layer; string sections. (Its old value/parsing types moved to `ViewOS.Service/Contracts`.)
 - `Core.CommandDispatcher.cs` - wraps service layers; passes canonical command text (fixes `/LS` etc.).
 - `Core.CommandLayer.cs` - routing between the shell layer and an entered service layer; prompt and completion follow the active layer.
 - `Core.CoreCommandHandlers.cs` - `/help --section` accepts any registered section.
@@ -67,7 +67,7 @@ Delete:
 - `Core.AiCommandHandlers.cs`
 - `Core.ServiceCommandHandlers.cs`
 
-## BetterOS.Shell
+## ViewOS.Shell
 
 - `Shell.CoreHost.cs` - replaced: optional `Output` sink (uses `CreateWithOutput` when set) and `CurrentOrNull`.
 - `Shell.HostSession.cs` - new: host mode for the GUI.
@@ -76,14 +76,14 @@ Delete:
 
 | Project | Add references to |
 |---|---|
-| `BetterOS.Service` | `BetterOS.Graphics`, `BetterOS.Contracts` (for `DtResult`, if not already) |
-| `BetterOS.Core` | `BetterOS.Graphics` |
-| `BetterOS.Shell` | `BetterOS.Graphics`, `BetterOS.Hosting` |
+| `ViewOS.Service` | `ViewOS.Graphics`, `ViewOS.Contracts` (for `DtResult`, if not already) |
+| `ViewOS.Core` | `ViewOS.Graphics` |
+| `ViewOS.Shell` | `ViewOS.Graphics`, `ViewOS.Hosting` |
 
 ## Edits I couldn't make (files not seen)
 
-1. **`PluginLoadContext`** (Shell): share `BetterOS.Graphics` with the default context,
-   the same way `BetterOS.Contracts` is shared, so `ServiceView` types match across the
+1. **`PluginLoadContext`** (Shell): share `ViewOS.Graphics` with the default context,
+   the same way `ViewOS.Contracts` is shared, so `ServiceView` types match across the
    Core boundary.
 2. **Shell `Program.Main`**: add the host-mode branch - see the comment at the top of
    `Shell.HostSession.cs`. In short:

@@ -1,13 +1,13 @@
-using BetterOS.Services.Contracts;
+using ViewOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Services.Explorer;
+namespace ViewOS.Services.Explorer;
 
 // Everything the Explorer service needs, registered by the service itself
-// so Core only has to call AddBetterOSExplorer().
+// so Core only has to call AddViewOSExplorer().
 public static class ExplorerServiceCollectionExtensions {
-	public static IServiceCollection AddBetterOSExplorer(
+	public static IServiceCollection AddViewOSExplorer(
 		this IServiceCollection services) {
 
 		// Explorer windows, Shell COM and user32 only exist on Windows.

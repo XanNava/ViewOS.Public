@@ -1,4 +1,4 @@
-namespace BetterOS.Shared;
+namespace ViewOS.Shared;
 
 public sealed class AppState {
 	public string? CurrentFolder { get; set; }

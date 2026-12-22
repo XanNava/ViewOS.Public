@@ -1,8 +1,8 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Automation;
-using BetterOS.Shared;
+using ViewOS.Contracts;
+using ViewOS.Services.Automation;
+using ViewOS.Shared;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 // The shell command layer. Implements IDT so the Shell can drive this
 // without ever holding a concrete reference to a type from this
@@ -53,7 +53,7 @@ public sealed class CommandLayer(
 				: paths.LaunchFolder);
 
 		systemShell.WarmUp();
-		log.WriteLine("BetterOS started.");
+		log.WriteLine("ViewOS started.");
 
 		return null;
 	}

@@ -1,6 +1,6 @@
-using BetterOS.Contracts;
+using ViewOS.Contracts;
 
-namespace BetterOS.Core;
+namespace ViewOS.Core;
 
 // Adapts one IServiceCommandLayer to the dispatcher's ICommandHandler
 // shape. CommandDispatcher creates one per registered layer, so a

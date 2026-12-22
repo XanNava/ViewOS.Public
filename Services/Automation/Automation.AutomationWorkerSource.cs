@@ -1,6 +1,6 @@
-using BetterOS.Contracts;
+using ViewOS.Contracts;
 
-namespace BetterOS.Services.Automation;
+namespace ViewOS.Services.Automation;
 
 // The running folder services, for hosts that list service workers (the
 // GUI's Services panel).

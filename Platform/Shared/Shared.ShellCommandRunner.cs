@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace BetterOS.Shared;
+namespace ViewOS.Shared;
 
 public sealed record CommandResult(int ExitCode);
 

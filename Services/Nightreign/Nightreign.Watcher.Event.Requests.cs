@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using System.Runtime.Versioning;
 
-using BetterOS.Shared;
+using ViewOS.Shared;
 
-namespace BetterOS.Services.Nightreign;
+namespace ViewOS.Services.Nightreign;
 
 public sealed partial class GameEventWatcher
 {

@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-using BetterOS.Graphics;
+using ViewOS.Graphics;
 
-namespace BetterOS.Hosting;
+namespace ViewOS.Hosting;
 
 // GUI -> Shell                                 Shell -> GUI
 //   init        metrics, theme                   progress    stage?, text, isError  (build/load/rebuild)
@@ -146,7 +146,7 @@ public sealed record AiAnswerState(
 	decimal? Cost);
 
 // What an AI command plan would load and cost, per saved AI client, and
-// the limits it's held to (BetterOS's own; null = none).
+// the limits it's held to (ViewOS's own; null = none).
 public sealed record PlannerInfoState(
 	int EstimatedInputTokens,
 	int AssumedOutputTokens,

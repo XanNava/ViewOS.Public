@@ -1,12 +1,12 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 
-using BetterOS.Services.Contracts;
-using BetterOS.Shared;
+using ViewOS.Services.Contracts;
+using ViewOS.Shared;
 
-namespace BetterOS.Services.ToolPacks;
+namespace ViewOS.Services.ToolPacks;
 
-// A tool pack: what BetterOS knows about one external program's
+// A tool pack: what ViewOS knows about one external program's
 // command line, in the same CommandDefinition/CommandFlag templates the
 // shell layer uses for its own commands. Text is the full command as
 // typed, starting with the program ("git", "git commit", "git remote
