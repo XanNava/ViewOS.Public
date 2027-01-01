@@ -1,5 +1,7 @@
 # ViewOS
 
+**Download coming soon.**
+
 > **⚠️ Read the license before you use this software.**
 >
 > ViewOS is **proprietary, source-available software, not open source.** Using it
